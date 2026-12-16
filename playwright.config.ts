@@ -31,16 +31,25 @@ export default defineConfig({
   trace: 'on-first-retry',
 },
 
-  /* Configure projects for major browsers */
-  projects: [
+projects: [
   {
-    name: 'Microsoft Edge',
-    use: {
-      ...devices['Desktop Edge'],
-      channel: 'msedge',
-      headless: false,
-    },
+    name: process.env.CI ? 'Chromium CI' : 'Microsoft Edge',
+    use: process.env.CI
+      ? { ...devices['Desktop Chrome'], headless: true }
+      : { ...devices['Desktop Edge'], channel: 'msedge', headless: false },
   },
+],
+
+  /* Configure projects for major browsers */
+  //projects: [
+  //{
+   // name: 'Microsoft Edge',
+   // use: {
+      //...devices['Desktop Edge'],
+      //channel: 'msedge',
+      //headless: !process.env.CI,
+    //},
+  //},
 
     /* Test against mobile viewports. */
     // {
@@ -61,7 +70,7 @@ export default defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  ],
+  
 
   /* Run your local dev server before starting the tests */
   // webServer: {
