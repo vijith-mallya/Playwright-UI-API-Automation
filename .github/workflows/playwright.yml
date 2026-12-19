@@ -8,6 +8,17 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+
+    env:
+      TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
+      TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+      TEST_INVALID_PASSWORD: ${{ secrets.TEST_INVALID_PASSWORD }}
+      PAYMENT_NAME: ${{ secrets.PAYMENT_NAME }}
+      PAYMENT_CARD_NUMBER: ${{ secrets.PAYMENT_CARD_NUMBER }}
+      PAYMENT_CVC: ${{ secrets.PAYMENT_CVC }}
+      PAYMENT_EXPIRY_MONTH: ${{ secrets.PAYMENT_EXPIRY_MONTH }}
+      PAYMENT_EXPIRY_YEAR: ${{ secrets.PAYMENT_EXPIRY_YEAR }}
+
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
