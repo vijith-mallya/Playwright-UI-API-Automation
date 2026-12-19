@@ -9,6 +9,9 @@ setup('authenticate', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
     await loginPage.navigate();
+    console.log('Current URL:', page.url());
+    console.log('Page title:', await page.title());
+    console.log('Page content:', (await page.locator('body').innerText()).slice(0, 500));
     await loginPage.login();
 
     await expect(
