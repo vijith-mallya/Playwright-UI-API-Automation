@@ -21,8 +21,6 @@ test('TC_004 - verify successful login',async({loginpage})=>{
     
     await loginpage.login();
 
-    await loginpage.page.context().storageState({path: 'playwright/.auth/user.json'});
-
     await expect(loginpage.page.locator('li').filter({hasText:"Logged in as" })).toBeVisible();
 });
 

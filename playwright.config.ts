@@ -32,11 +32,20 @@ export default defineConfig({
 },
 
 projects: [
+   {
+    name: 'setup',
+    testMatch: /auth\.setup\.ts/,
+  },
   {
     name: process.env.CI ? 'Chromium CI' : 'Microsoft Edge',
-    use: process.env.CI
-      ? { ...devices['Desktop Chrome'], headless: true }
-      : { ...devices['Desktop Edge'], channel: 'msedge', headless: false },
+    dependencies: ['setup'],
+    testIgnore: /auth\.setup\.ts/,
+    use: {
+      ...(process.env.CI
+        ? { ...devices['Desktop Chrome'], headless: true }
+        : { ...devices['Desktop Edge'], channel: 'msedge', headless: false }),
+      
+    },
   },
 ],
 
